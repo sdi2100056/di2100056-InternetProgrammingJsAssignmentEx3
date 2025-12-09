@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Name Lists</title>
+    </head>
+<body>
+    <h2>Type a name:</h2>
+    <input type="text" id="nameInput">
+    <button onclick="addName()">Add</button>
+    <h3>Names:</h3>
+    <div id="names"></div>
+    <script>
+        let list= [];
+        function addName(){
+            let name = document.getElementById("nameInput").value.trim();
+            if (name === "") return;
+
+            list.push(name);
+            list.sort();
+            let output ="";
+            for (let n of list) output +=n +"<br>";
+
+        document.getElementById("names").innerHTML= output;
+        document.getElementById("nameInput").value="";
+        }
+    </script>
+</body>
+</html>
